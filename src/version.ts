@@ -1,3 +1,3 @@
 // Auto-generated from package.json by scripts/generate-version.js — do not edit manually.
 // Regenerated automatically before every `bun run build` (prebuild hook).
-export const SDK_VERSION = '0.17.3'
+export const SDK_VERSION = '0.17.4'
