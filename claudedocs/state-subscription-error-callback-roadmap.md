@@ -131,7 +131,7 @@ Mevcut test altyapısı (node:test + axios mock) korunur; Firestore `createState
 - Mevcut `__` prefix temizleme testi (yoksa ekle) yeşil.
 
 ### Faz 5 — Dokümantasyon ve sürüm
-- `README.MD` "State Subscription" bölümüne iki yeni kullanım şekli + `RetterStateError` tablosu.
+- `readme.md` "State Subscription" bölümüne iki yeni kullanım şekli + `RetterStateError` tablosu.
 - `docs/backend-api.md` §9: "Firestore listener hatası `error` callback'ine iletilir, listener kapanır, tekrar subscribe gerekir" cümlesi.
 - `package.json` → `0.17.0`; `npm run build` (prebuild `version.ts` üretir, webpack `bundle/` günceller).
 - `dist/*.d.ts` diff'i Faz 0 kopyasıyla karşılaştır: sadece ekleme olmalı.
