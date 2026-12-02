@@ -1,7 +1,7 @@
 import { jwtDecode } from 'jwt-decode'
 import Cookies from 'js-cookie'
 
-import RetterRequest from './Request'
+import RetterRequest from './request'
 import { getRuntime } from './helpers'
 import { RetterAuthChangedEvent, RetterAuthStatus, RetterClientConfig, RetterTokenData, RetterTokenPayload, Runtime } from './types'
 

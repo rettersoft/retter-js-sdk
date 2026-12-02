@@ -11,3 +11,4 @@ bundle
 
 .idea/
 !scripts/generate-version.js
+!scripts/browser.ts

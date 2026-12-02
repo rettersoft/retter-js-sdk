@@ -4,8 +4,8 @@ import { Auth, getAuth, signInWithCustomToken, signOut } from 'firebase/auth'
 import { defer, Notification, Observable, of, ReplaySubject, Subject } from 'rxjs'
 import { concatMap, distinctUntilChanged, filter, map, materialize, mergeMap, share, switchMap, tap } from 'rxjs/operators'
 
-import RetterAuth from './Auth'
-import RetterRequest from './Request'
+import RetterAuth from './auth'
+import RetterRequest from './request'
 import {
     RetterAction,
     RetterActions,
@@ -65,9 +65,9 @@ export default class Retter {
     private constructor() {}
 
     public static getInstance(config: RetterClientConfig): Retter {
-        const instance = Retter.instances.find(instance =>
-          instance.clientConfig?.projectId === config.projectId &&
-          instance.clientConfig?.instanceKey === config.instanceKey)
+        const instance = Retter.instances.find(
+            instance => instance.clientConfig?.projectId === config.projectId && instance.clientConfig?.instanceKey === config.instanceKey,
+        )
         if (instance) return instance
 
         const newInstance = new Retter()
@@ -114,7 +114,7 @@ export default class Retter {
                     }
                 }).pipe(materialize())
             }),
-            share()
+            share(),
         )
 
         // on success
@@ -134,7 +134,7 @@ export default class Retter {
                     }
                     this.fireAuthStatus(ev)
                     return ev
-                })
+                }),
             )
             .subscribe(ev => {
                 if (ev.action?.resolve) {
@@ -171,7 +171,7 @@ export default class Retter {
             }),
             // Process action
             mergeMap(this.processAction.bind(this)),
-            share()
+            share(),
         )
 
         actionResult.pipe(filter(r => r.hasValue && r.kind === 'N')).subscribe(e => {
@@ -234,12 +234,7 @@ export default class Retter {
                 const response = await this.http!.call(this.clientConfig!.projectId, endpoint.path, endpoint.params)
                 return { ...actionWrapper, response }
             } catch (error: any) {
-                if (
-                    error.response &&
-                    error.response.status === 403 &&
-                    error.response.data &&
-                    error.response.data.code === 'ACCESS_DENIED'
-                ) {
+                if (error.response && error.response.status === 403 && error.response.data && error.response.data.code === 'ACCESS_DENIED') {
                     this.signOut()
                 }
                 throw { ...actionWrapper, responseError: error }
@@ -258,7 +253,7 @@ export default class Retter {
                 authDomain: firebaseConfig.projectId + '.firebaseapp.com',
                 projectId: firebaseConfig.projectId,
             },
-            this.clientConfig!.projectId
+            this.clientConfig!.projectId,
         )
 
         this.firestore = getFirestore(this.firebase!)
@@ -340,7 +335,7 @@ export default class Retter {
         collection: string,
         documentId: string,
         onNext: (data: { [key: string]: any }) => void,
-        onError: (error: FirestoreError) => void
+        onError: (error: FirestoreError) => void,
     ): Unsubscribe {
         const document = doc(this.firestore!, collection, documentId)
         return onSnapshot(document, snapshot => onNext(Object.assign({}, snapshot.data())), onError)
@@ -351,7 +346,7 @@ export default class Retter {
         errors: Subject<RetterStateError>,
         meta: { scope: RetterStateScope; classId: string; instanceId: string; listenerKey: string },
         collection: string,
-        documentId: string
+        documentId: string,
     ): Unsubscribe {
         return this.createStateListener(
             collection,
@@ -376,7 +371,7 @@ export default class Retter {
                 }
                 errors.next(stateError)
                 this.stateErrorSubject.next(stateError)
-            }
+            },
         )
     }
 
@@ -419,7 +414,7 @@ export default class Retter {
                         errorQueues[scope],
                         { scope, classId: config.classId, instanceId: config.instanceId!, listenerKey },
                         collections[scope],
-                        documentIds[scope]()
+                        documentIds[scope](),
                     )
                     unsubscribers.push(listener)
                     this.listeners[listenerKey] = listener
@@ -432,8 +427,8 @@ export default class Retter {
                     typeof error === 'function'
                         ? error
                         : observerOrNext && typeof observerOrNext === 'object' && typeof observerOrNext.error === 'function'
-                        ? observerOrNext.error.bind(observerOrNext)
-                        : undefined
+                          ? observerOrNext.error.bind(observerOrNext)
+                          : undefined
                 if (errorHandler) {
                     subscription.add(errorQueues[scope].subscribe(errorHandler))
                 }
@@ -604,6 +599,8 @@ export default class Retter {
     }
 
     public get authStatus(): Observable<RetterAuthChangedEvent> {
-        return this.authStatusSubject.asObservable().pipe(distinctUntilChanged((a, b) => a.authStatus === b.authStatus && a.identity === b.identity && a.uid === b.uid))
+        return this.authStatusSubject
+            .asObservable()
+            .pipe(distinctUntilChanged((a, b) => a.authStatus === b.authStatus && a.identity === b.identity && a.uid === b.uid))
     }
 }

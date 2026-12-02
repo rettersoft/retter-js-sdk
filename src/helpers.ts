@@ -18,10 +18,13 @@ export function sort(data: any): any {
     } else if (typeof data === 'object') {
         return Object.keys(data)
             .sort()
-            .reduce((acc, key) => {
-                acc[key] = sort(data[key])
-                return acc
-            }, {} as Record<string, any>)
+            .reduce(
+                (acc, key) => {
+                    acc[key] = sort(data[key])
+                    return acc
+                },
+                {} as Record<string, any>,
+            )
     }
 
     return data

@@ -153,7 +153,7 @@ cloudObject.state.public.subscribe(
         // error.scope: 'public' | 'user' | 'role'
         // error.code: Firestore error code, e.g. 'permission-denied'
         // error.classId, error.instanceId, error.message, error.original
-    }
+    },
 )
 
 // or RxJS observer form

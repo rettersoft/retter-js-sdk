@@ -2,41 +2,48 @@
     "name": "@retter/sdk",
     "version": "0.17.3",
     "description": "Client sdk for retter.io",
-    "main": "dist/index.js",
-    "types": "dist/index.d.ts",
-    "files": [
-        "dist",
-        "bundle"
-    ],
+    "homepage": "https://github.com/rettersoft/retter-js-sdk#readme",
+    "bugs": {
+        "url": "https://github.com/rettersoft/retter-js-sdk/issues"
+    },
+    "license": "ISC",
+    "author": "Semih Ayhan",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/rettersoft/retter-js-sdk.git"
     },
-    "bugs": {
-        "url": "https://github.com/rettersoft/retter-js-sdk/issues"
+    "files": [
+        "dist",
+        "bundle"
+    ],
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "scripts": {
+        "prebuild": "node scripts/generate-version.js",
+        "build": "tsc && bun build scripts/browser.ts --format=iife --target=browser --minify --outfile bundle/index.js",
+        "test": "bun test test/",
+        "lint": "vp lint",
+        "fmt": "vp fmt",
+        "check": "vp fmt --check && vp lint",
+        "knip": "knip",
+        "prepare": "husky",
+        "bump": "bun scripts/changelog.ts patch && bump patch --commit --tag --all package.json src/version.ts"
     },
-    "homepage": "https://github.com/rettersoft/retter-js-sdk#readme",
-    "author": "Semih Ayhan",
-    "license": "ISC",
     "dependencies": {
-        "axios": "1.20.0",
-        "firebase": "12.18.0",
+        "axios": "1.21.1",
+        "firebase": "12.19.0",
         "js-cookie": "3.0.8",
         "jwt-decode": "4.0.0",
         "rxjs": "7.8.2"
     },
-    "scripts": {
-        "prebuild": "node scripts/generate-version.js",
-        "build": "tsc && webpack",
-        "test": "node --import tsx --test test/**"
-    },
     "devDependencies": {
+        "@jsdevtools/version-bump-prompt": "6.1.0",
         "@types/js-cookie": "3.0.6",
-        "@types/node": "22.10.10",
-        "ts-loader": "9.5.1",
-        "tsx": "4.21.0",
-        "typescript": "5.7.3",
-        "webpack": "5.105.4",
-        "webpack-cli": "4.10.0"
-    }
+        "@types/node": "22.20.7",
+        "husky": "9.1.7",
+        "knip": "6.50.0",
+        "typescript": "5.9.3",
+        "vite-plus": "1.8.0"
+    },
+    "packageManager": "bun@1.4.5"
 }
